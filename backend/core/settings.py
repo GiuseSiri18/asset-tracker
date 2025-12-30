@@ -32,21 +32,33 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    # Default Django apps (Required for admin and authentication)
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # Third-party apps
+    'rest_framework',
+    'corsheaders',
+
+    # Local apps
+    'assets',
 ]
 
 MIDDLEWARE = [
+    # Must be first to handle Cross-Origin requests
+    'corsheaders.middleware.CorsMiddleware',
+    
+    # Standard Django middlewares in the required order
     'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware', # Manages user sessions
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware', # Required for admin/login
+    'django.contrib.messages.middleware.MessageMiddleware', # Required for admin messages
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -60,7 +72,7 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',
-                'django.template.context_processors.request',
+                'django.template.context_processors.request', 
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
@@ -127,17 +139,6 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-INSTALLED_APPS = [
-    # ... default apps ...
-    'rest_framework',      # Django REST Framework
-    'corsheaders',         # Handles Cross-Origin Resource Sharing
-]
-
-MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware', # Must be at the top
-    'django.middleware.common.CommonMiddleware',
-    # ... other middlewares ...
-]
 
 # Allow Vue.js (usually on port 8080) to talk to Django
 CORS_ALLOWED_ORIGINS = [
