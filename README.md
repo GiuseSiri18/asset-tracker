@@ -63,8 +63,3 @@ The API will be available at `http://localhost:8000/`.
 * **Django:** Chosen for its "batteries-included" approach and robust ORM.
 * **CORS Headers:** Implemented to allow secure communication between the Vue.js frontend and the Django API.
 * **Docker Volumes:** Used to ensure PostgreSQL data persists even if the containers are removed.
-
----
-
-### 👤 Author
-**[Your Name]** - Technical Project Manager
