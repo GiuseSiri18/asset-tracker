@@ -5,12 +5,25 @@
 ![Vue.js](https://img.shields.io/badge/Frontend-Vue.js_2-4fc08d?logo=vuedotjs)
 ![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-336791?logo=postgresql)
 
-> **A professional internal tool to track company assets, showcasing a containerized full-stack architecture.**
+> **A professional internal tool for company asset management, featuring a containerized full-stack architecture with a decoupled Frontend and Backend.**
 
 ### 🏛️ System Architecture
 
-This project is built using a **decoupled microservices approach**, where the frontend and backend live in separate containers and communicate via a RESTful API.
+The project implements a modern **3-tier architecture**, fully orchestrated with Docker Compose.
 
+```mermaid
+graph LR
+    User["👤 User Browser"] -- "Port 8080" --> Vue["🖼️ Vue.js 2 (Frontend)"]
+    Vue -- "REST API (Axios)" --> Django["⚙️ Django (Backend)"]
+    Django -- "psycopg2" --> Postgres["🗄️ PostgreSQL (Database)"]
+    
+    subgraph "Docker Network"
+        Vue
+        Django
+        Postgres
+    end
+
+```
 
 
 * **Frontend:** Vue.js 2 Single Page Application (SPA).
